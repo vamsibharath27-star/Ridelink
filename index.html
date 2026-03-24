@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideLink | Smart Carpool Service</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-hover: #1D4ED8;
+            --primary-green: #10B981;
+            --primary-green-hover: #059669;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --bg-light: #F8FAFC;
+            --bg-white: #FFFFFF;
+            --gradient: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            padding: 24px 0;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+            transition: color 0.3s;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 180px 0 120px;
+            background-color: var(--bg-light);
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+            color: var(--text-dark);
+        }
+
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-blue {
+            background-color: var(--primary-blue);
+            color: white;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-blue:hover {
+            background-color: var(--primary-blue-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-green {
+            background-color: var(--primary-green);
+            color: white;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-green:hover {
+            background-color: var(--primary-green-hover);
+            transform: translateY(-2px);
+        }
+
+        /* --- Global Section Styles --- */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        /* --- Cards --- */
+        .card {
+            background: var(--bg-white);
+            padding: 40px 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #E2E8F0;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .icon-box {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+
+        .icon-blue {
+            background-color: #DBEAFE;
+            color: var(--primary-blue);
+        }
+
+        .icon-green {
+            background-color: #D1FAE5;
+            color: var(--primary-green);
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+        }
+
+        /* --- How It Works --- */
+        .how-it-works {
+            background-color: var(--bg-light);
+        }
+
+        .step-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .step {
+            position: relative;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 auto 24px;
+        }
+
+        .step h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            color: var(--text-muted);
+        }
+
+        /* --- Contact Section --- */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            padding: 48px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            border: 1px solid #E2E8F0;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 48px; }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Simplified mobile nav */
+            .hero h1 { font-size: 36px; }
+            .grid-2, .grid-4, .step-container { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; }
+            .contact-form { padding: 32px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <div class="logo">RideLink</div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#benefits">Benefits</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Share Your Ride.<br><span>Cut Your Cost.</span></h1>
+            <p>Save money, reduce traffic, and travel smarter with the most reliable carpooling community.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-blue">Find a Ride</button>
+                <button class="btn btn-green">Offer a Ride</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose RideLink?</h2>
+                <p>Designed to make your daily commute seamless and cost-effective.</p>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="icon-box icon-blue"><i class="fa-solid fa-route"></i></div>
+                    <h3>Smart Route Matching</h3>
+                    <p>Our algorithm finds the best co-travelers along your exact route with minimal detours.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box icon-green"><i class="fa-solid fa-wallet"></i></div>
+                    <h3>Cost Sharing</h3>
+                    <p>Split fuel and toll costs automatically and securely through the platform.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box icon-blue"><i class="fa-solid fa-user-check"></i></div>
+                    <h3>Verified Users</h3>
+                    <p>Travel safely with community members whose IDs and work profiles are fully verified.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box icon-green"><i class="fa-regular fa-calendar-check"></i></div>
+                    <h3>Easy Scheduling</h3>
+                    <p>Set up one-time rides or automate your daily commute schedule in just a few taps.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Get started in three simple steps</p>
+            </div>
+            <div class="step-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Enter your route</h3>
+                    <p>Tell us where you are leaving from and your final destination.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Find or offer a ride</h3>
+                    <p>Choose the best match from our list of trusted community members.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Travel together</h3>
+                    <p>Meet up, enjoy the ride, and start saving on your daily commute.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2>The RideLink Advantage</h2>
+                <p>Join thousands of users making a positive impact.</p>
+            </div>
+            <div class="grid-4">
+                <div class="card" style="text-align: center;">
+                    <i class="fa-solid fa-piggy-bank" style="font-size: 32px; color: var(--primary-green); margin-bottom: 16px;"></i>
+                    <h3>Save Money</h3>
+                    <p style="font-size: 14px;">Cut your daily travel expenses by up to 50%.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fa-solid fa-car-side" style="font-size: 32px; color: var(--primary-blue); margin-bottom: 16px;"></i>
+                    <h3>Reduce Traffic</h3>
+                    <p style="font-size: 14px;">Fewer cars on the road means less congestion.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fa-solid fa-leaf" style="font-size: 32px; color: var(--primary-green); margin-bottom: 16px;"></i>
+                    <h3>Eco-Friendly</h3>
+                    <p style="font-size: 14px;">Lower your carbon footprint every time you ride.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fa-solid fa-users" style="font-size: 32px; color: var(--primary-blue); margin-bottom: 16px;"></i>
+                    <h3>Meet People</h3>
+                    <p style="font-size: 14px;">Network and make friends with fellow commuters.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background-color: var(--bg-light);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Join the Waitlist</h2>
+                <p>Be the first to know when we launch in your city.</p>
+            </div>
+            <form class="contact-form" action="#" method="POST" onsubmit="event.preventDefault(); alert('Thanks for signing up! We will be in touch soon.');">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="route">Typical Commute Route</label>
+                    <input type="text" id="route" class="form-control" placeholder="e.g. Downtown to North Hills" required>
+                </div>
+                <button type="submit" class="btn btn-submit">Sign Up Now</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="logo" style="margin-bottom: 16px;">RideLink</div>
+            <p style="color: #94A3B8;">&copy; 2026 RideLink Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
